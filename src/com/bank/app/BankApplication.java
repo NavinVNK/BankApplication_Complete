@@ -1,42 +1,85 @@
 package com.bank.app;
 
+import com.bank.enums.AccountStatus;
+import com.bank.enums.TransactionType;
 import com.bank.model.Address;
 import com.bank.model.Person;
+import com.bank.model.Account;
+import com.bank.model.SavingsAccount;
+import com.bank.model.CurrentAccount;
+import com.bank.model.Transaction;
 
 /**
  * Class Name : BankApplication
  * 
  * Responsibility:
- * Serves as the entry point for the application to demonstrate 
- * the composition relationship between Person and Address.
+ * Entry point to demonstrate the core banking domain features including 
+ * Inheritance, Abstract classes, Enums, Polymorphism, and Transactions.
  */
 public class BankApplication {
 
     public static void main(String[] args) {
+        System.out.println("====== BANKING APPLICATION DEMO ======\n");
+
+        // 1. Create Core Setup (Composition: Person owns Address)
+        Address customerAddress = new Address(221, "Baker Street", "London", "Greater London", 90210);
+        Person customer = new Person(5001, "Alice", "Smith", 28, "+1-555-0143", "alice@example.com", customerAddress);
+
+        System.out.println("--- Customer Profile Created ---");
+        customer.displayPerson();
+        System.out.println();
+
+        // 2. Demonstrate Savings Account (IS-A Account)
+        System.out.println("--- 1. Savings Account Execution ---");
+        // Minimum balance required is 500.0
+        Account savings = new SavingsAccount(customer, 1000.0); 
         
-        // 1. Create the Address object (Part)
-        Address sampleAddress = new Address(
-            123, 
-            "Vinayaga Nagar", 
-            "Sankar Nagar", 
-            "Tirunelveli", 
-            627357
-        );
+        savings.credit(500.0); // Balance becomes 1500.0
+        System.out.println("After crediting 500.0:");
+        System.out.println(savings);
 
-        // 2. Create the Person object, injecting the Address (Whole owns the Part)
-        Person sampleCustomer = new Person(
-            1001, 
-            "John", 
-            "Doe", 
-            30, 
-            "+1-555-0199", 
-            "john.doe@example.com", 
-            sampleAddress
-        );
+        try {
+            // Attempting to withdraw 1200.0 (1500 - 1200 = 300, which drops below MINIMUM_BALANCE of 500)
+            System.out.println("Attempting to debit 1200.0...");
+            savings.debit(1200.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Caught Expected Rule Violation: " + e.getMessage());
+        }
 
-        // 3. Display the sample values using the implicit toString() method
-        System.out.println("=== Bank Customer Details (Composition Demo) ===");
-        System.out.println(sampleCustomer);
+        // Apply Polymorphic Method Behavior
+        double savingsInterest = savings.calculateInterest();
+        System.out.printf("Calculated Interest (5%% Rate): %.2f%n", savingsInterest);
+        
+        // Execute specific action downcasting cleanly if necessary or calling specialized methods
+        if (savings instanceof SavingsAccount sa) {
+            sa.creditYearlyInterest();
+            System.out.println("After applying yearly interest:");
+            System.out.println(savings);
+        }
+        System.out.println();
+
+        // 3. Demonstrate Current Account (IS-A Account with Overdraft Support)
+        System.out.println("--- 2. Current Account Execution ---");
+        // Overdraft limit defaults to 5000.0
+        Account current = new CurrentAccount(customer, 2000.0); 
+        
+        // Utilizing regular balance + overdraft capability 
+        System.out.println("Initial Current Account Details:");
+        System.out.println(current);
+
+        System.out.println("Debiting 6000.0 (Utilizing Overdraft limit)...");
+        current.debit(6000.0); // Leaves balance at -4000.0, which is within the available balance
+        System.out.println(current);
+        System.out.println();
+
+        // 4. Demonstrate Standalone Transactions & Enums
+        System.out.println("--- 3. Standalone Transaction Log & Enum Verification ---");
+        Transaction sampleTx = new Transaction(1500.0, TransactionType.CREDIT, "Salary Direct Deposit");
+        System.out.println(sampleTx);
+
+        // Print Status Verification
+        System.out.println("Account Enum Status Context Verification:");
+        System.out.println("Default Active Status: " + AccountStatus.ACTIVE);
+        System.out.println("System Lockout Scenario: " + AccountStatus.BLOCKED);
     }
 }
-
