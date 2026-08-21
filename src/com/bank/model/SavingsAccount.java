@@ -1,5 +1,6 @@
 package com.bank.model;
 import com.bank.enums.AccountType;
+import com.bank.exception.MinimumBalanceException;
 
 /**
 * ============================================================
@@ -79,12 +80,7 @@ double remainingBalance = getBalance() - amount;
 
 if (remainingBalance < MINIMUM_BALANCE) {
  
-throw new IllegalArgumentException(
-
-"Withdrawal denied. "
-+ "Minimum balance "
-+ MINIMUM_BALANCE
-+ " must be maintained.");
+throw new MinimumBalanceException();
 }
 
 /*

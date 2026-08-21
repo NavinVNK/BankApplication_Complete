@@ -1,5 +1,7 @@
 package com.bank.model;
 import com.bank.enums.AccountType;
+import com.bank.exception.InvalidAmountException;
+import com.bank.exception.OverdraftLimitExceededException;
 
 /**
 * ============================================================
@@ -71,7 +73,7 @@ super(owner, openingBalance,
 AccountType.CURRENT);
 
 if (overdraftLimit < 0) {
-throw new IllegalArgumentException( "Overdraft limit cannot be negative.");
+throw new InvalidAmountException( overdraftLimit);
 }
 
 this.overdraftLimit = overdraftLimit;
@@ -98,7 +100,7 @@ return getBalance() + overdraftLimit;
 public void debit(double amount) { validateAmount(amount);
 if (amount > getAvailableBalance()) {
 
-throw new IllegalArgumentException( "Withdrawal exceeds overdraft limit.");
+throw new OverdraftLimitExceededException( );
 }
 /*
 * Parent class checks only the balance.
@@ -131,7 +133,7 @@ return overdraftLimit;
 public void setOverdraftLimit(double overdraftLimit) {
 
 if (overdraftLimit < 0) {
-throw new IllegalArgumentException( "Invalid overdraft.");
+throw new InvalidAmountException( overdraftLimit);
 }
 
 this.overdraftLimit = overdraftLimit;

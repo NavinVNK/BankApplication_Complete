@@ -3,8 +3,9 @@ import java.util.ArrayList; import java.util.Collections; import java.util.List;
 
 import com.bank.enums.AccountStatus;
 import com.bank.enums.AccountType;
-//import com.bank.exception.InsufficientBalanceException;
-//import com.bank.exception.InvalidAmountException;
+import com.bank.exception.CustomerException;
+import com.bank.exception.InsufficientBalanceException;
+import com.bank.exception.InvalidAmountException;
 
 /**
 * ============================================================
@@ -67,9 +68,9 @@ Constructor
 protected Account(Person owner,
 double openingBalance, AccountType accountType) {
 if (owner == null)
-throw new IllegalArgumentException("Owner cannot be null");
+throw new CustomerException("Owner cannot be null");
 if (openingBalance < 0)
-throw new IllegalArgumentException( "Opening balance cannot be negative");
+throw new InvalidAmountException( openingBalance);
 
 this.accountNumber = nextAccountNumber++;
 
@@ -95,8 +96,8 @@ balance += amount; transactionCount++;
 }
 public void debit(double amount) { validateAmount(amount);
 if (balance < amount) {
-//throw new InsufficientBalanceException( balance,amount);
-	throw new IllegalArgumentException("InsufficientBalance" + balance);	
+throw new InsufficientBalanceException( balance,amount);
+//	throw new IllegalArgumentException("InsufficientBalance" + balance);	
 }
 balance -= amount;
 
@@ -106,8 +107,8 @@ transactionCount++;
 protected void validateAmount(double amount) {
 
 if (amount <= 0) {
-//throw new InvalidAmountException(amount);
-	throw new IllegalArgumentException("InvalidAmount" + amount);	
+throw new InvalidAmountException(amount);
+	//throw new IllegalArgumentException("InvalidAmount" + amount);	
 	
 }
 }
