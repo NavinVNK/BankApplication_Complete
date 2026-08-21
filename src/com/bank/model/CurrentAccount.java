@@ -5,7 +5,7 @@ import com.bank.exception.OverdraftLimitExceededException;
 
 /**
 * ============================================================
-* Class Name : CurrentAccount
+* Class Name :  CurrentAccount
 * ============================================================
 *
 * Represents a Current Bank Account.

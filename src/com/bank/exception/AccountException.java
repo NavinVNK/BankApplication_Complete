@@ -1,7 +1,7 @@
 package com.bank.exception;
 
 /**
- * Base exception for account-related errors.
+ *  Base exception for account-related errors.
  */
 public class AccountException extends BankException {
 

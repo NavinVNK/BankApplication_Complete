@@ -1,7 +1,7 @@
 package com.bank.exception;
 
 /**
- * Base exception for all banking-related exceptions.
+ *  Base exception for all banking-related exceptions.
  */
 public class BankException extends RuntimeException {
 

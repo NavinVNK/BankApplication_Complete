@@ -1,5 +1,7 @@
 package com.bank.exception;
-
+/**
+ *  Exception for duplicate-account.
+ */
 public class DuplicateAccountException
         extends AccountException {
 

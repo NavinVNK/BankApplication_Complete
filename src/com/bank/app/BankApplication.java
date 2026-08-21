@@ -1,85 +1,62 @@
 package com.bank.app;
 
-import com.bank.enums.AccountStatus;
-import com.bank.enums.TransactionType;
 import com.bank.model.Address;
 import com.bank.model.Person;
 import com.bank.model.Account;
 import com.bank.model.SavingsAccount;
-import com.bank.model.CurrentAccount;
-import com.bank.model.Transaction;
+import com.bank.model.FixedDeposit;
+import com.bank.exception.DepositException;
 
 /**
  * Class Name : BankApplication
  * 
  * Responsibility:
- * Entry point to demonstrate the core banking domain features including 
- * Inheritance, Abstract classes, Enums, Polymorphism, and Transactions.
+ * Demonstrates the non-owning association relationship between a FixedDeposit 
+ * and a linked Bank Account alongside standard banking workflows.
  */
 public class BankApplication {
 
     public static void main(String[] args) {
-        System.out.println("====== BANKING APPLICATION DEMO ======\n");
+        System.out.println("====== BANKING APPLICATION & FIXED DEPOSIT DEMO ======\n");
 
-        // 1. Create Core Setup (Composition: Person owns Address)
-        Address customerAddress = new Address(221, "Baker Street", "London", "Greater London", 90210);
-        Person customer = new Person(5001, "Alice", "Smith", 28, "+1-555-0143", "alice@example.com", customerAddress);
+        // 1. Initial Setup (Composition: Person owns Address)
+        Address customerAddress = new Address(742, "Evergreen Terrace", "Springfield", "IL", 62704);
+        Person customer = new Person(6002, "Bob", "Miller", 35, "+1-555-0182", "bob.miller@example.com", customerAddress);
 
-        System.out.println("--- Customer Profile Created ---");
-        customer.displayPerson();
+        System.out.println("--- 1. Linked Customer & Account Context ---");
+        // Create a Savings Account which will act as our operational linked account
+        // Requires a minimum opening balance of 500.0
+        Account operationalAccount = new SavingsAccount(customer, 1000.0);
+        System.out.println("Initial State of Operational Account:");
+        System.out.println(operationalAccount);
         System.out.println();
 
-        // 2. Demonstrate Savings Account (IS-A Account)
-        System.out.println("--- 1. Savings Account Execution ---");
-        // Minimum balance required is 500.0
-        Account savings = new SavingsAccount(customer, 1000.0); 
-        
-        savings.credit(500.0); // Balance becomes 1500.0
-        System.out.println("After crediting 500.0:");
-        System.out.println(savings);
+        // 2. Instantiate a Fixed Deposit (Association: Collaborates with operationalAccount)
+        System.out.println("--- 2. Creating Fixed Deposit ---");
+        // Principal: 10,000, Tenure: 3 Years, Interest Rate: 6.5%
+        FixedDeposit fd = new FixedDeposit(operationalAccount, 10000.0, 3, 6.5);
+        System.out.println(fd);
+        System.out.println();
 
+        // 3. Demonstrate Business Methods on the Fixed Deposit
+        System.out.println("--- 3. Processing Maturity of Fixed Deposit ---");
+        System.out.printf("Maturity Amount to Transfer: %.2f%n", fd.calculateMaturityAmount());
+        
+        // Execute the cross-class action (Credits maturity amount to linkedAccount via association)
+        System.out.println("Executing: fd.creditMaturityAmount()...");
+        fd.creditMaturityAmount();
+        
+        System.out.println("\nPost-Maturity State of the Linked Operational Account:");
+        System.out.println(operationalAccount);
+        System.out.println();
+
+        // 4. Exception Handling Validation (DepositException)
+        System.out.println("--- 4. Validating Rule Violations ---");
         try {
-            // Attempting to withdraw 1200.0 (1500 - 1200 = 300, which drops below MINIMUM_BALANCE of 500)
-            System.out.println("Attempting to debit 1200.0...");
-            savings.debit(1200.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Caught Expected Rule Violation: " + e.getMessage());
+            System.out.println("Attempting to open an FD with a negative principal amount...");
+            FixedDeposit invalidFd = new FixedDeposit(operationalAccount, -500.0, 2, 5.0);
+        } catch (DepositException e) {
+            System.out.println("Caught Expected Core Exception: " + e.getMessage());
         }
-
-        // Apply Polymorphic Method Behavior
-        double savingsInterest = savings.calculateInterest();
-        System.out.printf("Calculated Interest (5%% Rate): %.2f%n", savingsInterest);
-        
-        // Execute specific action downcasting cleanly if necessary or calling specialized methods
-        if (savings instanceof SavingsAccount sa) {
-            sa.creditYearlyInterest();
-            System.out.println("After applying yearly interest:");
-            System.out.println(savings);
-        }
-        System.out.println();
-
-        // 3. Demonstrate Current Account (IS-A Account with Overdraft Support)
-        System.out.println("--- 2. Current Account Execution ---");
-        // Overdraft limit defaults to 5000.0
-        Account current = new CurrentAccount(customer, 2000.0); 
-        
-        // Utilizing regular balance + overdraft capability 
-        System.out.println("Initial Current Account Details:");
-        System.out.println(current);
-
-        System.out.println("Debiting 6000.0 (Utilizing Overdraft limit)...");
-        current.debit(6000.0); // Leaves balance at -4000.0, which is within the available balance
-        System.out.println(current);
-        System.out.println();
-
-        // 4. Demonstrate Standalone Transactions & Enums
-        System.out.println("--- 3. Standalone Transaction Log & Enum Verification ---");
-        Transaction sampleTx = new Transaction(1500.0, TransactionType.CREDIT, "Salary Direct Deposit");
-        System.out.println(sampleTx);
-
-        // Print Status Verification
-        System.out.println("Account Enum Status Context Verification:");
-        System.out.println("Default Active Status: " + AccountStatus.ACTIVE);
-        System.out.println("System Lockout Scenario: " + AccountStatus.BLOCKED);
     }
 }

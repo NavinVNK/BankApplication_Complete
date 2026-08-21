@@ -1,7 +1,7 @@
 package com.bank.exception;
 
 /**
- * Base exception for fixed deposit errors.
+ * Exception for fixed deposit errors.
  */
 public class DepositException extends BankException {
 

@@ -1,5 +1,7 @@
 package com.bank.exception;
-
+/**
+ *  Thrown when Invalid transaction amount entered 
+ */
 public class InvalidAmountException
         extends AccountException {
 

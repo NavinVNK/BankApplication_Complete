@@ -1,7 +1,7 @@
 package com.bank.exception;
 
 /**
- * Thrown when withdrawal exceeds available balance.
+ *  Thrown when withdrawal exceeds available balance.
  */
 public class InsufficientBalanceException
         extends AccountException {

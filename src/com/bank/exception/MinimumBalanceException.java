@@ -1,5 +1,7 @@
 package com.bank.exception;
-
+/**
+ *  Thrown when Minimum balance not maintained 
+ */
 public class MinimumBalanceException
         extends AccountException {
 

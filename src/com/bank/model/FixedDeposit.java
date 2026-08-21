@@ -6,7 +6,7 @@ import com.bank.exception.DepositException;
 
 /**
 * =============================================================
-* Class Name : FixedDeposit
+* Class Name :  FixedDeposit
 * =============================================================
 *
 * Represents a Fixed Deposit.

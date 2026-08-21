@@ -1,5 +1,7 @@
 package com.bank.exception;
-
+/**
+ *  Exception for customer-related errors.
+ */
 public class CustomerNotFoundException
         extends CustomerException {
 

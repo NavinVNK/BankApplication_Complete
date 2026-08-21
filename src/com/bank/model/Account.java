@@ -9,7 +9,7 @@ import com.bank.exception.InvalidAmountException;
 
 /**
 * ============================================================
-* Abstract Class : Account
+* Abstract Class :  Account
 * ============================================================
 *
 * Represents the common behavior of every bank account.
