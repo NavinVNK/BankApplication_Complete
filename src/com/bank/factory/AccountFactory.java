@@ -1,6 +1,10 @@
 package com.bank.factory;
 
-import com.bank.enums.AccountType; import com.bank.model.Account; import com.bank.model.CurrentAccount; import com.bank.model.SavingsAccount;
+import com.bank.enums.AccountType;
+import com.bank.exception.AccountException;
+import com.bank.model.Account;
+import com.bank.model.CurrentAccount; 
+import com.bank.model.SavingsAccount;
 
 /**
 * ============================================================
@@ -36,7 +40,7 @@ private AccountFactory() {
 public static Account createAccount( AccountCreationRequest request) {
 
 if (request == null) {
-throw new IllegalArgumentException( "Request cannot be null.");
+throw new AccountException( "Request cannot be null.");
 }
 
 return switch (request.accountType()) {
